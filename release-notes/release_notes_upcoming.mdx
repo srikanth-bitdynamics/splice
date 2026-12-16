@@ -24,6 +24,24 @@
       the founding SV, stop backfilling update history from other SVs.
       A Scan with only one of the two bulk storage buckets configured runs without bulk storage, and logs a warning.
 
+  - Daml
+
+    - Locked CC backing token standard allocations, transfer instructions,
+      governance locks and ANS subscription payments is now protected from
+      dust expiry until its lock expires, so that the allocation, transfer
+      or payment can still complete. This applies to every `LockedAmulet`
+      with the DSO party as a lock holder.
+
+    - These Daml changes require a Daml upgrade to the following versions:
+
+      | name | version |
+      | :--- | :--- |
+      | amulet | 0.1.27 |
+      | amuletNameService | 0.1.28 |
+      | dsoGovernance | 0.1.33 |
+      | wallet | 0.1.28 |
+      | walletPayments | 0.1.27 |
+
 ## Upcoming for next minor release (template):
 
 {/* If you introduce any breaking changes in the next minor release,
